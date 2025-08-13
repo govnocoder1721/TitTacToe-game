@@ -35,7 +35,20 @@ public:
     auto getField() -> std::vector<std::vector<XO>> {
         return field;
     }
+
+    auto getCurrentTurn() -> XO {
+        return currentTurn;
+    }
+
+    void nextTurn() {
+        if (currentTurn == XO::X) {
+            currentTurn = XO::O;
+        } else {
+            currentTurn = XO::X;
+        }
+    }
 private:
+    XO currentTurn = XO::X;
     std::vector<std::vector<XO>> field = {
         {XO::E, XO::E, XO::E},
         {XO::E, XO::E, XO::E},

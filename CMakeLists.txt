@@ -52,6 +52,7 @@ target_link_libraries(widget
         Qt::Gui
         Qt::Widgets
         Qt::UiTools
+        game
 )
 
 
