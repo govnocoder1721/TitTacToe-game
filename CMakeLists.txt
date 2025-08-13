@@ -27,6 +27,8 @@ add_library(
         src/widget/widget.ui
 )
 
+add_library(game INTERFACE)
+
 if(WIN32)
         add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
                 COMMAND ${CMAKE_COMMAND} -E make_directory
@@ -77,6 +79,10 @@ target_include_directories(widget PUBLIC
 
 target_include_directories(${PROJECT_NAME} PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/include/widget
+)
+
+target_include_directories(game INTERFACE
+        ${CMAKE_CURRENT_SOURCE_DIR}/include/game
 )
 
 add_custom_target(run
