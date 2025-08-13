@@ -1,0 +1,10 @@
+<svg width="64" height="64" viewBox="0 0 24 24" role="img" aria-label="O">
+  <title>O</title>
+  <defs>
+    <linearGradient id="o-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4d7dff"/>
+      <stop offset="100%" stop-color="#0033cc"/>
+    </linearGradient>
+  </defs>
+  <circle cx="12" cy="12" r="7.5" fill="none" stroke="url(#o-blue)" stroke-width="2.5"/>
+</svg>
