@@ -29,7 +29,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>Widget</string>
+   <string>TicTacToe</string>
   </property>
   <layout class="QGridLayout" name="gridLayout">
    <item row="2" column="1">
