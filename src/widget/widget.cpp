@@ -1,11 +1,13 @@
 #include "widget.h"
+#include "game.h"
 #include "ui_widget.h"
 #include <qdebug.h>
 #include <qicon.h>
 #include <qobject.h>
 #include <qpushbutton.h>
+#include <utility>
+#include <QMessageBox>
 #include <vector>
-#include <QDir>
 
 Widget::Widget(QWidget *parent) :
     QWidget(parent),
@@ -29,13 +31,90 @@ void Widget::setupCells() {
 }
 
 void Widget::setupCellsSlots() {
-    for (auto& row : cells) {
-        for (auto* cell : row) {
-            QObject::connect(cell, &QPushButton::clicked, this, [cell, this]() {
-                QIcon icon = game.getCurrentTurn() == Game::XO::X ? QIcon("./icons/x.svg") : QIcon("./icons/o.svg");
-                cell->setIcon(icon);
-                game.nextTurn();
+    for (int i = 0; i < 3; ++i) {
+        for (int j = 0; j < 3; ++j) {
+            QObject::connect(cells[i][j], &QPushButton::clicked, this, [=, this]() {
+                handleCellClick(cells[i][j], i, j);
             });
         }
+    }
+}
+// NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
+void Widget::handleCellClick(QPushButton* cell, int row, int column) {
+    if (!cell->icon().isNull()) {
+        return;
+    } 
+
+    const Game::XO currentTurn = game.getCurrentTurn();
+
+    QIcon icon = currentTurn == Game::XO::X ? QIcon("./icons/x.svg") : QIcon("./icons/o.svg");
+    cell->setIcon(icon);
+    game.setCell(row, column, currentTurn);
+                
+    Game::XO win = game.checkWin();
+
+    if (win != Game::XO::E) {
+        QMessageBox::information(this, "Game finished", QString(win == Game::XO::X ? "X" : "O") + " won");
+        handleWin();
+        return;
+    }
+                
+    game.nextTurn();
+}
+
+void Widget::handleWin() {
+    std::pair<Game::XO, int> horizontal = game.checkHorizontal();
+
+    toggleCells();
+
+    if (horizontal.first != Game::XO::E) {
+            highlightHorizontalWinCells(horizontal.second);
+            return;
+    }
+
+    std::pair<Game::XO, int> vertical = game.checkVertical();
+
+    if (vertical.first != Game::XO::E) {
+        highlightVerticalWinCells(vertical.second);
+        return;
+    }
+
+    std::pair<Game::XO, int> diagonal = game.checkDiagonal();
+
+    if (diagonal.first != Game::XO::E) {
+        highlightDiagonalWinCells(diagonal.second);
+        return;
+    }
+}
+
+void Widget::toggleCells() {
+    for (auto& row : cells) {
+        for (auto* cell : row) {
+            cell->setEnabled(!cell->isEnabled());
+        }
+    }
+}
+
+void Widget::highlightHorizontalWinCells(int row) {
+    for (int i = 0; i < 3; ++i) {
+        cells[row][i]->setStyleSheet("background-color: #0F0");
+    }
+}
+
+void Widget::highlightVerticalWinCells(int column) {
+    for (int i = 0; i < 3; ++i) {
+        cells[i][column]->setStyleSheet("background-color: #0F0");
+    }
+}
+
+void Widget::highlightDiagonalWinCells(int diagonal) {
+    if (diagonal == 0) {
+        for (int i = 0; i < 3; ++i) {
+            cells[i][i]->setStyleSheet("background-color: #0F0");
+        }
+    } else {
+        for (int i = 0, j = 2; i < 3 && j >= 0; ++i, --j) {
+            cells[i][j]->setStyleSheet("background-color: #0F0");
+        } 
     }
 }

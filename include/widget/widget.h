@@ -2,6 +2,7 @@
 
 #include <QWidget>
 #include <QPushButton>
+#include <qpushbutton.h>
 #include <vector>
 #include <game.h>
 
@@ -20,4 +21,10 @@ private:
     std::vector<std::vector<QPushButton*>> cells;
     void setupCells();
     void setupCellsSlots();
+    void handleCellClick(QPushButton* cell, int row, int column);
+    void handleWin();
+    void toggleCells();
+    void highlightHorizontalWinCells(int row);
+    void highlightVerticalWinCells(int column);
+    void highlightDiagonalWinCells(int diagonal);
 };
