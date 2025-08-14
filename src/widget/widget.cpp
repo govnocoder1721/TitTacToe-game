@@ -39,6 +39,26 @@ void Widget::setupCellsSlots() {
         }
     }
 }
+
+void Widget::resetCells() {
+    for (auto& row : cells) {
+        for (auto* cell : row) {
+            cell->setStyleSheet("");
+            cell->setIcon(QIcon());
+        }
+    }
+}
+
+void Widget::newGame() {
+    resetCells();
+
+    if (!cells[0][0]->isEnabled()) {
+        toggleCells();
+    }
+
+    game.resetField();
+}
+
 // NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
 void Widget::handleCellClick(QPushButton* cell, int row, int column) {
     if (!cell->icon().isNull()) {
@@ -117,4 +137,8 @@ void Widget::highlightDiagonalWinCells(int diagonal) {
             cells[i][j]->setStyleSheet("background-color: #0F0");
         } 
     }
+}
+
+void Widget::on_restart_clicked() {
+    newGame();
 }

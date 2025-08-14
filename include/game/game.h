@@ -78,6 +78,14 @@ public:
 
         return std::make_pair(XO::E, -1);
     }
+
+    void resetField() {
+        field = {
+            {XO::E, XO::E, XO::E},
+            {XO::E, XO::E, XO::E},
+            {XO::E, XO::E, XO::E}
+        };
+    }
 private:
     XO currentTurn = XO::X;
     std::vector<std::vector<XO>> field = {

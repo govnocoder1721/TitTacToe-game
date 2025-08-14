@@ -24,7 +24,11 @@ private:
     void handleCellClick(QPushButton* cell, int row, int column);
     void handleWin();
     void toggleCells();
+    void resetCells();
+    void newGame();
     void highlightHorizontalWinCells(int row);
     void highlightVerticalWinCells(int column);
     void highlightDiagonalWinCells(int diagonal);
+private slots: 
+    void on_restart_clicked();
 };
