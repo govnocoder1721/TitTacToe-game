@@ -86,6 +86,19 @@ public:
             {XO::E, XO::E, XO::E}
         };
     }
+
+    auto checkDraw() -> bool {
+        int occupiedCells = 0;
+        const int all = 9;
+        for (auto& row : field) {
+            for (auto& cell : row) {
+                if (cell != XO::E) {
+                    ++occupiedCells;
+                }
+            }
+        }
+        return occupiedCells == all;
+    }
 private:
     XO currentTurn = XO::X;
     std::vector<std::vector<XO>> field = {

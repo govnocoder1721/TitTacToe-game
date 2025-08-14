@@ -3,6 +3,7 @@
 #include "ui_widget.h"
 #include <qdebug.h>
 #include <qicon.h>
+#include <qmessagebox.h>
 #include <qobject.h>
 #include <qpushbutton.h>
 #include <utility>
@@ -70,7 +71,13 @@ void Widget::handleCellClick(QPushButton* cell, int row, int column) {
     QIcon icon = currentTurn == Game::XO::X ? QIcon("./icons/x.svg") : QIcon("./icons/o.svg");
     cell->setIcon(icon);
     game.setCell(row, column, currentTurn);
-                
+    
+    if (game.checkDraw()) {
+        QMessageBox::information(this, "Game finished", "Draw");
+        toggleCells();
+        return;
+    }
+
     Game::XO win = game.checkWin();
 
     if (win != Game::XO::E) {

@@ -29,6 +29,7 @@ private:
     void highlightHorizontalWinCells(int row);
     void highlightVerticalWinCells(int column);
     void highlightDiagonalWinCells(int diagonal);
+// NOLINTNEXTLINE(readability-redundant-access-specifiers)
 private slots: 
     void on_restart_clicked();
 };
